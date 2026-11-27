@@ -1,5 +1,6 @@
 /* Drag the enlarged image itself; keep vertical pan and pinch zoom native. */
-.product-lightbox img.swipe-surface{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform:translateX(var(--swipe-offset,0px))}
+.product-lightbox img.swipe-surface{touch-action:pan-y pinch-zoom;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform:translateX(var(--swipe-offset,0px))}
+.product-lightbox img.swipe-surface:focus-visible{outline:2px solid #e2e5e7;outline-offset:4px}
 .product-lightbox img.swipe-surface.is-dragging{cursor:grabbing}
 .product-lightbox .lightbox-controls{display:block;text-align:center;margin-top:14px}
 .lightbox-swipe-hint{color:#d5e2dd;font-size:12px;line-height:1.6;margin:8px 0 0}
