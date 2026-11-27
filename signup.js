@@ -1,31 +1,25 @@
 (() => {
-  const form = document.querySelector('#signup-form');
-  const result = document.querySelector('#result');
-  const english = document.documentElement.lang === 'en';
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    for (const input of form.querySelectorAll('input:not([type=radio])')) {
-      input.value = input.value.trim();
-    }
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const labels = english
-      ? ['Name', 'Address', 'Phone', 'Email', 'Member type']
-      : ['이름', '주소', '연락처', '이메일 주소', '회원 유형'];
-    const values = ['full_name', 'address', 'phone', 'email'].map(key => data.get(key));
-    values.push(data.get('account_type') === 'maker'
-      ? (english ? 'Manufacturer' : '제조자') : (english ? 'Customer' : '일반 고객'));
-    const list = result.querySelector('dl');
-    list.replaceChildren();
-    labels.forEach((label, index) => {
-      const term = document.createElement('dt');
-      const description = document.createElement('dd');
-      term.textContent = label;
-      description.textContent = values[index];
-      list.append(term, description);
-    });
-    result.hidden = false;
-    result.focus();
+  const form=document.querySelector('#signup-form'), result=document.querySelector('#result');
+  const en=document.documentElement.lang==='en', button=form.querySelector('button[type=submit]');
+  let saving=false;
+  form.addEventListener('submit',async event=>{
+    event.preventDefault(); if(saving)return;
+    for(const input of form.querySelectorAll('input:not([type=radio])'))input.value=input.value.trim();
+    if(!form.reportValidity())return;
+    const data=new FormData(form);
+    const payload=Object.fromEntries(['full_name','address','phone','email','account_type'].map(key=>[key,data.get(key)]));
+    saving=true;button.disabled=true;form.setAttribute('aria-busy','true');result.hidden=true;
+    button.textContent=en?'Saving…':'저장 중…';
+    let message;
+    try {
+      const response=await fetch('/api/members',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+      const body=await response.json().catch(()=>({}));
+      if(!response.ok || body.ok!==true)throw new Error(body.error==='NOT_CONFIGURED'?'config':'save');
+      message=en?'Your member details have been received. Previously registered emails keep their existing details.':'회원정보가 접수되었습니다. 이미 등록된 이메일이면 기존 정보를 유지합니다.';
+      form.reset();
+    } catch(error) {
+      message=error.message==='config'?(en?'Registration is not configured yet. Please try again later.':'아직 회원정보 저장 설정이 완료되지 않았습니다. 잠시 후 다시 시도해 주세요.'):(en?'Could not confirm registration. Your entries are retained; please try again.':'등록 결과를 확인하지 못했습니다. 입력 내용은 유지되며 다시 시도할 수 있습니다.');
+    } finally {saving=false;button.disabled=false;form.removeAttribute('aria-busy');button.textContent=en?'Register':'회원정보 등록';}
+    result.querySelector('p').textContent=message;result.querySelector('dl').replaceChildren();result.hidden=false;result.focus();
   });
-  form.addEventListener('input', () => { result.hidden = true; });
 })();
