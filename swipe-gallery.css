@@ -7,8 +7,10 @@
 
 
 /* Arrows sit over the photograph, separate from its enlarge button. */
-.product-stage>button.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:inline-flex;align-items:center;justify-content:center;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;border:1px solid #ffffffb3;border-radius:50%;background:#f9fcfde8;color:#205db3;box-shadow:0 2px 12px #12332a26;cursor:pointer;font-size:24px;line-height:1;touch-action:manipulation}
-.product-stage>button.gallery-arrow:hover{background:#fff}
+.product-stage>button.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:0;background:transparent;color:transparent;box-shadow:none;cursor:pointer;font-size:0;line-height:1;touch-action:manipulation}
+.product-stage>button.gallery-arrow::before{content:'';display:block;width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Cpath%20d%3D'M15%205%204%2016l11%2011v-7h13v-8H15V5Z'%20fill%3D'%23e2e5e7'%20stroke%3D'%2366756f'%20stroke-width%3D'1.1'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none}
+.product-stage>button.gallery-arrow[data-next]::before{transform:rotate(180deg)}
+.product-stage>button.gallery-arrow:hover{background:transparent}
 .product-stage>button.gallery-arrow:focus-visible{outline:3px solid #205db3;outline-offset:3px}
 .product-stage>button.gallery-arrow[data-previous]{left:12px}
 .product-stage>button.gallery-arrow[data-next]{right:12px}
@@ -17,4 +19,4 @@
 .product-stage>[data-open].swipe-surface.is-dragging{cursor:grabbing}
 .product-stage>[data-open].swipe-surface img{transform:translateX(var(--swipe-offset,0px));-webkit-user-drag:none;user-select:none}
 @media(prefers-reduced-motion:no-preference){.product-stage>[data-open].swipe-surface:not(.is-dragging) img{transition:transform .18s ease}}
-@media(max-width:480px){.product-stage>button.gallery-arrow{width:44px;min-width:44px;height:44px;min-height:44px;font-size:22px}.product-stage>button.gallery-arrow[data-previous]{left:8px}.product-stage>button.gallery-arrow[data-next]{right:8px}}
+@media(max-width:480px){.product-stage>button.gallery-arrow::before{width:24px;height:24px}.product-stage>button.gallery-arrow[data-previous]{left:8px}.product-stage>button.gallery-arrow[data-next]{right:8px}}
