@@ -1,0 +1,20 @@
+/* Drag the enlarged image itself; keep vertical pan and pinch zoom native. */
+.product-lightbox img.swipe-surface{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform:translateX(var(--swipe-offset,0px))}
+.product-lightbox img.swipe-surface.is-dragging{cursor:grabbing}
+.product-lightbox .lightbox-controls{display:block;text-align:center;margin-top:14px}
+.lightbox-swipe-hint{color:#d5e2dd;font-size:12px;line-height:1.6;margin:8px 0 0}
+@media(prefers-reduced-motion:no-preference){.product-lightbox img.swipe-surface:not(.is-dragging){transition:transform .18s ease}}
+
+
+/* Arrows sit over the photograph, separate from its enlarge button. */
+.product-stage>button.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:inline-flex;align-items:center;justify-content:center;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;border:1px solid #ffffffb3;border-radius:50%;background:#f9fcfde8;color:#205db3;box-shadow:0 2px 12px #12332a26;cursor:pointer;font-size:24px;line-height:1;touch-action:manipulation}
+.product-stage>button.gallery-arrow:hover{background:#fff}
+.product-stage>button.gallery-arrow:focus-visible{outline:3px solid #205db3;outline-offset:3px}
+.product-stage>button.gallery-arrow[data-previous]{left:12px}
+.product-stage>button.gallery-arrow[data-next]{right:12px}
+.gallery-controls{justify-content:center}
+.product-stage>[data-open].swipe-surface{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+.product-stage>[data-open].swipe-surface.is-dragging{cursor:grabbing}
+.product-stage>[data-open].swipe-surface img{transform:translateX(var(--swipe-offset,0px));-webkit-user-drag:none;user-select:none}
+@media(prefers-reduced-motion:no-preference){.product-stage>[data-open].swipe-surface:not(.is-dragging) img{transition:transform .18s ease}}
+@media(max-width:480px){.product-stage>button.gallery-arrow{width:44px;min-width:44px;height:44px;min-height:44px;font-size:22px}.product-stage>button.gallery-arrow[data-previous]{left:8px}.product-stage>button.gallery-arrow[data-next]{right:8px}}
