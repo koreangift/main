@@ -16,6 +16,8 @@ root.querySelector('[data-next]').addEventListener('click',()=>select(selected+1
 root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(selected+(e.key==='ArrowRight'?1:-1),e.target.closest('[data-photo]')!==null)}});
 root.querySelector('[data-open]').addEventListener('click',()=>{select(selected);modal.showModal()});
 modal.querySelector('.modal-close').addEventListener('click',()=>modal.close());
+modal.querySelector('[data-previous]')?.addEventListener('click',()=>select(selected-1));
+modal.querySelector('[data-next]')?.addEventListener('click',()=>select(selected+1));
 modal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(selected+(e.key==='ArrowRight'?1:-1))}else if(e.target===zoom&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(selected+1)}});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 window.KGSwipe(root.querySelector('[data-open]'),step=>select(selected+step));
