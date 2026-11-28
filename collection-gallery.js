@@ -1,0 +1,16 @@
+/* Collection photo controls keep product links available. */
+(function(){
+'use strict';
+const sets={
+ umbrella:{root:'images/dancheong-umbrella/',files:['02-canopy.webp','01-open.webp','03-border.webp','04-ribs.webp','05-folded.webp','06-snap.webp'],ko:['우산 상단','펼친 우산','단청 문양','우산살','접은 우산','고정 단추'],en:['Canopy','Open umbrella','Dancheong border','Frame','Folded umbrella','Fastening']},
+ pillow:{root:'images/korean-pillow/',files:['01-striped-pair.webp','04-side.webp','02-ties.webp','03-seam.webp','05-cover-detail.webp','06-end.webp'],ko:['줄무늬 목베개','커버와 매듭','매듭과 줄무늬 끝단','끝단과 봉제선','커버 디테일','둥근 끝단'],en:['Striped neck pillows','Cover and ties','Ties and striped ends','End seam','Cover detail','Rounded end']}
+};
+const lang=document.documentElement.lang==='ko'?'ko':'en';
+document.querySelectorAll('[data-card-gallery]').forEach(stage=>{
+ const set=sets[stage.dataset.cardGallery];if(!set)return;
+ const img=stage.querySelector('img'),status=stage.querySelector('[data-card-count]');let index=0;
+ function step(delta){index=(index+delta+set.files.length)%set.files.length;img.src=set.root+set.files[index];img.alt=set[lang][index];status.textContent=(index+1)+' / '+set.files.length;}
+ stage.querySelector('[data-card-prev]').addEventListener('click',()=>step(-1));
+ stage.querySelector('[data-card-next]').addEventListener('click',()=>step(1));
+});
+})();
