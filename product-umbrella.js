@@ -6,7 +6,7 @@ const modal=document.querySelector('#product-lightbox'),zoom=modal.querySelector
 function select(index,focus=false){
  selected=(index+thumbs.length)%thumbs.length;const active=thumbs[selected],img=active.querySelector('img');
  main.src=active.dataset.full;main.alt=img.alt;caption.textContent=img.alt;count.textContent=(selected+1)+' / '+thumbs.length;
- zoom.src=active.dataset.full;zoom.alt=img.alt;zoomCaption.textContent=img.alt+' · '+count.textContent;
+ zoom.src=active.dataset.full;zoom.alt=img.alt;if(zoomCaption)zoomCaption.textContent=img.alt+' · '+count.textContent;
  thumbs.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===selected)));
  if(focus)active.focus();
 }
