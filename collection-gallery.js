@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const sets={
- floral:{root:'images/floral-pillow/',files:['01-floral.webp','02-detail.webp'],ko:['꽃무늬 한국식목베개','꽃무늬와 매듭 디테일'],en:['Floral Korean neck pillow','Floral pattern and tie detail']},
+ floral:{root:'images/floral-pillow/',files:['01-floral.webp','02-detail.webp'],ko:['분홍꽃무늬 목베개','꽃무늬와 매듭 디테일'],en:['Pink floral neck pillow','Floral pattern and tie detail']},
  umbrella:{root:'images/dancheong-umbrella/',files:['02-canopy.webp','01-open.webp','03-border.webp','04-ribs.webp','05-folded.webp','06-snap.webp'],ko:['우산 상단','펼친 우산','단청 문양','우산살','접은 우산','고정 단추'],en:['Canopy','Open umbrella','Dancheong border','Frame','Folded umbrella','Fastening']},
  pillow:{root:'images/korean-pillow/',files:['01-striped-pair.webp','04-side.webp','02-ties.webp','03-seam.webp','05-cover-detail.webp','06-end.webp'],ko:['줄무늬 목베개','커버와 매듭','매듭과 줄무늬 끝단','끝단과 봉제선','커버 디테일','둥근 끝단'],en:['Striped neck pillows','Cover and ties','Ties and striped ends','End seam','Cover detail','Rounded end']}
 };
