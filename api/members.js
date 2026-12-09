@@ -32,6 +32,14 @@ module.exports = async (req, res) => {
       if ((!value && !optional) || value.length > max) return fail(400,'INVALID_INPUT');
       customer[key] = value || null;
     }
+    if (details.address_unit != null && (typeof details.address_unit !== 'string' || details.address_unit.trim().length > 60)) return fail(400,'INVALID_INPUT');
+    const unit = details.address_unit?.trim();
+    if (unit) customer.address_detail += ', ' + unit;
+    if (customer.address_detail.length > 255) return fail(400,'INVALID_INPUT');
+    if (/^(united states(?: of america)?|us|usa|미국)$/i.test(customer.country)) {
+      if (!customer.state_province || !/^[0-9]{5}(?:-[0-9]{4})?$/.test(customer.postal_code || '')) return fail(400,'INVALID_INPUT');
+      customer.country = 'United States';
+    }
     member.address = [customer.address_detail, customer.city, customer.state_province, customer.postal_code, customer.country].filter(Boolean).join(', ');
   } else {
     if (typeof body.address !== 'string') return fail(400,'INVALID_INPUT');

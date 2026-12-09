@@ -10,10 +10,24 @@
     manufacturerAddress.style.display = isCustomer ? 'none' : '';
     form.elements.address.disabled = isCustomer;
     form.elements.address.required = !isCustomer;
+    const isUS = isCustomer && /^(united states(?: of america)?|us|usa|미국)$/i.test(form.elements.country.value.trim());
+    const state = form.elements.state_province;
+    const postal = form.elements.postal_code;
+    state.required = postal.required = isUS;
+    postal.placeholder = isUS ? '02108' : '';
+    if (isUS) postal.pattern = '[0-9]{5}(?:-[0-9]{4})?';
+    else postal.removeAttribute('pattern');
+    document.querySelector('#shipping-state-label').textContent = en
+      ? (isUS ? 'State' : 'State / Province')
+      : (isUS ? '주' : '주·도');
+    document.querySelector('#shipping-postal-label').textContent = en
+      ? (isUS ? 'ZIP Code' : 'Postal code')
+      : (isUS ? 'ZIP Code (우편번호)' : '우편번호');
   }
   form.addEventListener('change', event => {
     if (event.target.name === 'account_type') updateAddressFields();
   });
+  form.elements.country.addEventListener('input', updateAddressFields);
   updateAddressFields();
   let saving=false;
   form.addEventListener('submit',async event=>{
@@ -23,7 +37,7 @@
     const data=new FormData(form);
     const payload=Object.fromEntries(['full_name','address','phone','email','account_type'].map(key=>[key,data.get(key)]));
     if (payload.account_type === 'customer') {
-      payload.customer_details = Object.fromEntries(["recipient_name","country","state_province","city","postal_code","address_detail"].map(key => [key, data.get(key)]));
+      payload.customer_details = Object.fromEntries(["recipient_name","country","state_province","city","postal_code","address_detail","address_unit"].map(key => [key, data.get(key)]));
     }
     saving=true;button.disabled=true;form.setAttribute('aria-busy','true');result.hidden=true;
     button.textContent=en?'Saving…':'저장 중…';
