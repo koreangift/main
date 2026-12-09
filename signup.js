@@ -3,6 +3,60 @@
   const en=document.documentElement.lang==='en', button=form.querySelector('button[type=submit]');
   const customerFields = form.querySelector('#customer-address');
   const manufacturerAddress = form.querySelector('#manufacturer-address');
+  const zipLookup = document.querySelector('#zip-lookup');
+  const zipButton = document.querySelector('#zip-search');
+  const zipStatus = document.querySelector('#zip-status');
+  const zipMatches = document.querySelector('#zip-matches');
+  const zipOptions = document.querySelector('#zip-options');
+  const usStates = new Map([["alabama","AL"],["alaska","AK"],["arizona","AZ"],["arkansas","AR"],["california","CA"],["colorado","CO"],["connecticut","CT"],["delaware","DE"],["district of columbia","DC"],["florida","FL"],["georgia","GA"],["hawaii","HI"],["idaho","ID"],["illinois","IL"],["indiana","IN"],["iowa","IA"],["kansas","KS"],["kentucky","KY"],["louisiana","LA"],["maine","ME"],["maryland","MD"],["massachusetts","MA"],["michigan","MI"],["minnesota","MN"],["mississippi","MS"],["missouri","MO"],["montana","MT"],["nebraska","NE"],["nevada","NV"],["new hampshire","NH"],["new jersey","NJ"],["new mexico","NM"],["new york","NY"],["north carolina","NC"],["north dakota","ND"],["ohio","OH"],["oklahoma","OK"],["oregon","OR"],["pennsylvania","PA"],["rhode island","RI"],["south carolina","SC"],["south dakota","SD"],["tennessee","TN"],["texas","TX"],["utah","UT"],["vermont","VT"],["virginia","VA"],["washington","WA"],["west virginia","WV"],["wisconsin","WI"],["wyoming","WY"]]);
+  let lookupRequest = 0;
+  function clearZipMatches() {
+    lookupRequest++;
+    zipButton.disabled = false;
+    zipStatus.textContent = '';
+    zipMatches.hidden = true;
+    zipOptions.replaceChildren();
+  }
+  for (const field of ['city', 'state_province']) {
+    form.elements[field].addEventListener('input', clearZipMatches);
+  }
+  zipOptions.addEventListener('change', () => {
+    if (zipOptions.value) form.elements.postal_code.value = zipOptions.value;
+  });
+  zipButton.addEventListener('click', async () => {
+    clearZipMatches();
+    const city = form.elements.city.value.trim();
+    const state = form.elements.state_province.value.trim();
+    const code = usStates.get(state.toLowerCase()) || state.toUpperCase();
+    if (!city || !/^[A-Z]{2}$/.test(code)) {
+      zipStatus.textContent = en ? 'Enter a city and state first, for example Boston and MA.' : '먼저 도시와 주를 입력해 주세요. 예: Boston, MA';
+      return;
+    }
+    const request = lookupRequest;
+    zipButton.disabled = true;
+    zipStatus.textContent = en ? 'Searching…' : '검색 중…';
+    try {
+      const response = await fetch('https://api.zippopotam.us/us/' + code + '/' + encodeURIComponent(city.toLowerCase()), {
+        signal: AbortSignal.timeout(7000),
+        referrerPolicy: 'no-referrer',
+      });
+      if (!response.ok && response.status !== 404) throw new Error('ZIP lookup failed');
+      const places = response.ok ? (await response.json()).places : [];
+      const codes = [...new Set((places || []).map(place => place['post code']).filter(zip => typeof zip === 'string' && /^[0-9]{5}$/.test(zip)))].sort();
+      if (request !== lookupRequest) return;
+      if (!codes.length) {
+        zipStatus.textContent = en ? 'No ZIP Codes found. Check the city and state or enter your ZIP Code manually.' : '검색 결과가 없어요. 도시와 주를 확인하거나 ZIP Code를 직접 입력해 주세요.';
+        return;
+      }
+      zipOptions.replaceChildren(new Option(en ? 'Choose a ZIP Code' : 'ZIP Code를 선택해 주세요', ''), ...codes.map(zip => new Option(zip, zip)));
+      zipMatches.hidden = false;
+      zipStatus.textContent = en ? 'Choose the ZIP Code for your street address.' : '배송 주소에 해당하는 ZIP Code를 선택해 주세요.';
+    } catch {
+      if (request === lookupRequest) zipStatus.textContent = en ? 'ZIP Code search is unavailable. You can still enter it manually.' : '현재 ZIP Code를 검색할 수 없어요. 직접 입력할 수 있어요.';
+    } finally {
+      if (request === lookupRequest) zipButton.disabled = false;
+    }
+  });
   function updateAddressFields() {
     const isCustomer = form.elements.account_type.value === 'customer';
     customerFields.hidden = !isCustomer;
@@ -13,6 +67,8 @@
     const isUS = isCustomer && /^(united states(?: of america)?|us|usa|미국)$/i.test(form.elements.country.value.trim());
     const state = form.elements.state_province;
     const postal = form.elements.postal_code;
+    zipLookup.hidden = !isUS;
+    clearZipMatches();
     state.required = postal.required = isUS;
     postal.placeholder = isUS ? '02108' : '';
     if (isUS) postal.pattern = '[0-9]{5}(?:-[0-9]{4})?';
