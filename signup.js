@@ -1,6 +1,18 @@
 (() => {
   const form=document.querySelector('#signup-form'), result=document.querySelector('#result');
   const en=document.documentElement.lang==='en', button=form.querySelector('button[type=submit]');
+  const country = form.elements.country;
+  const locale = en ? 'en' : 'ko';
+  const localizedCountries = new Intl.DisplayNames([locale], { type: 'region' });
+  const englishCountries = new Intl.DisplayNames(['en'], { type: 'region' });
+  const regionCodes = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+  const regionNames = regionCodes.map(code => ({
+    label: localizedCountries.of(code),
+    value: englishCountries.of(code),
+  }));
+  const collator = new Intl.Collator(locale);
+  regionNames.sort((a, b) => collator.compare(a.label, b.label));
+  country.append(...regionNames.map(({ label, value }) => new Option(label, value)));
   const customerFields = form.querySelector('#customer-address');
   const manufacturerAddress = form.querySelector('#manufacturer-address');
   const zipLookup = document.querySelector('#zip-lookup');
@@ -65,6 +77,7 @@
     form.elements.address.disabled = isCustomer;
     form.elements.address.required = !isCustomer;
     const isUS = isCustomer && /^(united states(?: of america)?|us|usa|미국)$/i.test(form.elements.country.value.trim());
+    country.disabled = !isCustomer;
     const state = form.elements.state_province;
     const postal = form.elements.postal_code;
     zipLookup.hidden = !isUS;
@@ -83,7 +96,7 @@
   form.addEventListener('change', event => {
     if (event.target.name === 'account_type') updateAddressFields();
   });
-  form.elements.country.addEventListener('input', updateAddressFields);
+  country.addEventListener('change', updateAddressFields);
   updateAddressFields();
   let saving=false;
   form.addEventListener('submit',async event=>{
