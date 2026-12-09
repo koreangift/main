@@ -13,8 +13,6 @@
   const collator = new Intl.Collator(locale);
   regionNames.sort((a, b) => collator.compare(a.label, b.label));
   country.append(...regionNames.map(({ label, value }) => new Option(label, value)));
-  const customerFields = form.querySelector('#customer-address');
-  const manufacturerAddress = form.querySelector('#manufacturer-address');
   const zipLookup = document.querySelector('#zip-lookup');
   const zipButton = document.querySelector('#zip-search');
   const zipStatus = document.querySelector('#zip-status');
@@ -95,14 +93,7 @@
     }
   });
   function updateAddressFields() {
-    const isCustomer = form.elements.account_type.value === 'customer';
-    customerFields.hidden = !isCustomer;
-    for (const input of customerFields.querySelectorAll('input')) input.disabled = !isCustomer;
-    manufacturerAddress.style.display = isCustomer ? 'none' : '';
-    form.elements.address.disabled = isCustomer;
-    form.elements.address.required = !isCustomer;
-    const isUS = isCustomer && /^(united states(?: of america)?|us|usa|미국)$/i.test(form.elements.country.value.trim());
-    country.disabled = !isCustomer;
+    const isUS = /^(united states(?: of america)?|us|usa|미국)$/i.test(form.elements.country.value.trim());
     const state = form.elements.state_province;
     const postal = form.elements.postal_code;
     zipLookup.hidden = zipButton.hidden = !isUS;
@@ -118,9 +109,6 @@
       ? (isUS ? 'ZIP Code' : 'Postal code')
       : (isUS ? 'ZIP Code (우편번호)' : '우편번호');
   }
-  form.addEventListener('change', event => {
-    if (event.target.name === 'account_type') updateAddressFields();
-  });
   country.addEventListener('change', updateAddressFields);
   updateAddressFields();
   let saving=false;
@@ -129,10 +117,8 @@
     for(const input of form.querySelectorAll('input:not([type=radio])'))input.value=input.value.trim();
     if(!form.reportValidity())return;
     const data=new FormData(form);
-    const payload=Object.fromEntries(['full_name','address','phone','email','account_type'].map(key=>[key,data.get(key)]));
-    if (payload.account_type === 'customer') {
-      payload.customer_details = Object.fromEntries(["recipient_name","country","state_province","city","postal_code","address_detail","address_unit"].map(key => [key, data.get(key)]));
-    }
+    const payload=Object.fromEntries(['full_name','phone','email','account_type'].map(key=>[key,data.get(key)]));
+    payload.customer_details = Object.fromEntries(["recipient_name","country","state_province","city","postal_code","address_detail","address_unit"].map(key => [key, data.get(key)]));
     saving=true;button.disabled=true;form.setAttribute('aria-busy','true');result.hidden=true;
     button.textContent=en?'Saving…':'저장 중…';
     let message;
