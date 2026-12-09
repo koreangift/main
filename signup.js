@@ -27,16 +27,32 @@
     zipButton.disabled = false;
     zipStatus.textContent = '';
     zipMatches.hidden = true;
+    zipButton.setAttribute('aria-expanded', 'false');
     zipOptions.replaceChildren();
   }
   for (const field of ['city', 'state_province']) {
     form.elements[field].addEventListener('input', clearZipMatches);
   }
-  zipOptions.addEventListener('change', () => {
-    if (zipOptions.value) form.elements.postal_code.value = zipOptions.value;
+  zipOptions.addEventListener('click', event => {
+    const option = event.target.closest('button[data-zip]');
+    if (!option) return;
+    form.elements.postal_code.value = option.dataset.zip;
+    form.elements.postal_code.focus();
+    clearZipMatches();
+  });
+  document.addEventListener('click', event => {
+    if (!zipMatches.hidden && !zipMatches.parentElement.contains(event.target)) clearZipMatches();
+  });
+  zipMatches.parentElement.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || zipMatches.hidden) return;
+    event.preventDefault();
+    zipButton.focus();
+    clearZipMatches();
   });
   zipButton.addEventListener('click', async () => {
+    const wasOpen = !zipMatches.hidden;
     clearZipMatches();
+    if (wasOpen) return;
     const city = form.elements.city.value.trim();
     const state = form.elements.state_province.value.trim();
     const code = usStates.get(state.toLowerCase()) || state.toUpperCase();
@@ -60,8 +76,17 @@
         zipStatus.textContent = en ? 'No ZIP Codes found. Check the city and state or enter your ZIP Code manually.' : '검색 결과가 없어요. 도시와 주를 확인하거나 ZIP Code를 직접 입력해 주세요.';
         return;
       }
-      zipOptions.replaceChildren(new Option(en ? 'Choose a ZIP Code' : 'ZIP Code를 선택해 주세요', ''), ...codes.map(zip => new Option(zip, zip)));
+      for (const zip of codes) {
+        const item = document.createElement('li');
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.dataset.zip = zip;
+        option.textContent = zip;
+        item.append(option);
+        zipOptions.append(item);
+      }
       zipMatches.hidden = false;
+      zipButton.setAttribute('aria-expanded', 'true');
       zipStatus.textContent = en ? 'Choose the ZIP Code for your street address.' : '배송 주소에 해당하는 ZIP Code를 선택해 주세요.';
     } catch {
       if (request === lookupRequest) zipStatus.textContent = en ? 'ZIP Code search is unavailable. You can still enter it manually.' : '현재 ZIP Code를 검색할 수 없어요. 직접 입력할 수 있어요.';
@@ -80,7 +105,7 @@
     country.disabled = !isCustomer;
     const state = form.elements.state_province;
     const postal = form.elements.postal_code;
-    zipLookup.hidden = !isUS;
+    zipLookup.hidden = zipButton.hidden = !isUS;
     clearZipMatches();
     state.required = postal.required = isUS;
     postal.placeholder = isUS ? '02108' : '';

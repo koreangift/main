@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e7eef2"><title>Join Korean Gift | Korean Gift</title><link rel="stylesheet" href="signup.css?v=country-select"><script src="signup.js?v=country-select" defer></script></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e7eef2"><title>Join Korean Gift | Korean Gift</title><link rel="stylesheet" href="signup.css?v=zip-arrow"><script src="signup.js?v=zip-arrow" defer></script></head><body>
 <header><a href="en.html" class="brand">Korean <span>Gift</span></a><nav aria-label="Language"><a href="signup.html" lang="ko" >Korean</a><a href="signup-en.html" lang="en" aria-current="page">English</a></nav></header>
 <main><section class="card" aria-labelledby="title"><div class="eyebrow">KOREAN GIFT MEMBERS</div><h1 id="title">Join Korean Gift</h1><p>A little heritage, in your everyday. Enter your member details.</p><form id="signup-form"><fieldset><legend>Member type</legend><div class="roles"><label class="role"><input type="radio" name="account_type" value="customer" checked>Customer</label><label class="role"><input type="radio" name="account_type" value="maker">Manufacturer</label></div></fieldset><label class="field" for="full_name">Member name<input id="full_name" name="full_name" type="text" autocomplete="name" maxlength="100" required></label>
 <div id="customer-address">
@@ -9,13 +9,16 @@
   <label class="field" for="address_unit">Apt, suite, unit (optional)<input id="address_unit" name="address_unit" type="text" autocomplete="shipping address-line2" maxlength="60"></label>
   <label class="field" for="city">City<input id="city" name="city" type="text" autocomplete="shipping address-level2" maxlength="60" required></label>
   <label class="field" for="state_province"><span id="shipping-state-label">State / Province</span><input id="state_province" name="state_province" type="text" autocomplete="shipping address-level1" maxlength="60"></label>
-  <label class="field" for="postal_code"><span id="shipping-postal-label">Postal code</span><input id="postal_code" name="postal_code" type="text" autocomplete="shipping postal-code" maxlength="20"></label>
+  <label class="field" for="postal_code"><span id="shipping-postal-label">Postal code</span></label>
+  <div class="zip-field">
+    <input id="postal_code" name="postal_code" type="text" autocomplete="shipping postal-code" maxlength="20">
+    <button id="zip-search" type="button" aria-label="Search ZIP Codes" aria-expanded="false" aria-controls="zip-matches" hidden></button>
+    <div id="zip-matches" hidden>
+      <ul id="zip-options" aria-label="ZIP Code results"></ul>
+    </div>
+  </div>
   <div id="zip-lookup" hidden>
-    <button id="zip-search" type="button">Search ZIP Codes</button>
     <p id="zip-status" role="status"></p>
-    <label id="zip-matches" for="zip-options" hidden>Select a ZIP Code
-      <select id="zip-options"></select>
-    </label>
     <a href="https://tools.usps.com/zip-code-lookup.htm?byaddress" target="_blank" rel="noopener noreferrer">Look up ZIP Code by street address (USPS)</a>
   </div>
 </div>

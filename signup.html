@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e7eef2"><title>회원가입 | Korean Gift</title><link rel="stylesheet" href="signup.css?v=country-select"><script src="signup.js?v=country-select" defer></script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e7eef2"><title>회원가입 | Korean Gift</title><link rel="stylesheet" href="signup.css?v=zip-arrow"><script src="signup.js?v=zip-arrow" defer></script></head><body>
 <header><a href="index.html" class="brand">Korean <span>Gift</span></a><nav aria-label="Language"><a href="signup.html" lang="ko" aria-current="page">Korean</a><a href="signup-en.html" lang="en" >English</a></nav></header>
 <main><section class="card" aria-labelledby="title"><div class="eyebrow">KOREAN GIFT MEMBERS</div><h1 id="title">회원가입</h1><p>한국의 멋을 일상의 선물로. 회원정보를 입력해 주세요.</p><form id="signup-form"><fieldset><legend>회원 유형</legend><div class="roles"><label class="role"><input type="radio" name="account_type" value="customer" checked>일반 고객</label><label class="role"><input type="radio" name="account_type" value="maker">제조자</label></div></fieldset><label class="field" for="full_name">회원 이름<input id="full_name" name="full_name" type="text" autocomplete="name" maxlength="100" required></label>
 <div id="customer-address">
@@ -9,13 +9,16 @@
   <label class="field" for="address_unit">아파트·동·호수 (선택)<input id="address_unit" name="address_unit" type="text" autocomplete="shipping address-line2" maxlength="60"></label>
   <label class="field" for="city">시<input id="city" name="city" type="text" autocomplete="shipping address-level2" maxlength="60" required></label>
   <label class="field" for="state_province"><span id="shipping-state-label">주·도</span><input id="state_province" name="state_province" type="text" autocomplete="shipping address-level1" maxlength="60"></label>
-  <label class="field" for="postal_code"><span id="shipping-postal-label">우편번호</span><input id="postal_code" name="postal_code" type="text" autocomplete="shipping postal-code" maxlength="20"></label>
+  <label class="field" for="postal_code"><span id="shipping-postal-label">우편번호</span></label>
+  <div class="zip-field">
+    <input id="postal_code" name="postal_code" type="text" autocomplete="shipping postal-code" maxlength="20">
+    <button id="zip-search" type="button" aria-label="ZIP Code 검색" aria-expanded="false" aria-controls="zip-matches" hidden></button>
+    <div id="zip-matches" hidden>
+      <ul id="zip-options" aria-label="우편번호 검색 결과"></ul>
+    </div>
+  </div>
   <div id="zip-lookup" hidden>
-    <button id="zip-search" type="button">ZIP Code 검색</button>
     <p id="zip-status" role="status"></p>
-    <label id="zip-matches" for="zip-options" hidden>ZIP Code 선택
-      <select id="zip-options"></select>
-    </label>
     <a href="https://tools.usps.com/zip-code-lookup.htm?byaddress" target="_blank" rel="noopener noreferrer">도로명 주소로 ZIP Code 찾기 (USPS)</a>
   </div>
 </div>
